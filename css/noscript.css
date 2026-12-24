@@ -1,0 +1,11 @@
+.section-tabs {
+  display: none !important;
+}
+
+.print-section-header {
+  display: block !important;
+}
+
+.tab-panel[hidden] {
+  display: block !important;
+}

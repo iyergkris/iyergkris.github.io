@@ -17,7 +17,7 @@
 
       <!-- You can turn off the avatar in _config.yml by setting to false -->
       {% if site.resume_avatar == 'true' %}
-      <img src="images/giyer_profile.jpg" alt="{{ site.resume_name }}" class="avatar no-print" itemprop="image">
+      <img src="images/giyer_profile.jpg" alt="{{ site.resume_name }}" width="160" height="160" class="avatar no-print" itemprop="image">
       {% endif %}
 
       <!-- Your name is defined in the _config.yml file -->
@@ -52,201 +52,233 @@
 
     </header>
 
-    {% if site.resume_section_experience %}
-    <!-- begin Experience -->
-    <section class="content-section">
-
-      <header class="section-header">
-        <h2>Experience</h2>
-      </header>
-
-      {% for job in site.data.experience %}
-      <div class="resume-item" itemscope itemprop="worksFor" itemtype="https://schema.org/Organization">
-        <h3 class="resume-item-title" itemprop="name">{{ job.company }}</h3>
-        <h4 class="resume-item-details" itemprop="description">{{ job.position }} &bull; {{ job.duration }}</h4>
-        {% if job.summary %}
-        <div class="resume-item-copy">{{ job.summary }}</div>
+    <nav class="section-tabs no-print" aria-label="Profile sections">
+      <div class="tab-list" role="tablist">
+        {% if site.resume_section_experience %}
+        <button type="button" class="tab-button" role="tab" id="tab-experience" aria-selected="false" aria-controls="panel-experience" data-tab="experience">Experience</button>
         {% endif %}
-      </div><!-- end of resume-item -->
-      {% endfor %}
-
-    </section>
-    <!-- end Experience -->
-    {% endif %}
-
-
-    {% if site.resume_section_education %}
-    <!-- begin Education -->
-    <section class="content-section">
-      <header class="section-header">
-        <h2>Education</h2>
-      </header>
-
-      {% for education in site.data.education %}
-      <div class="resume-item" itemscope itemprop="alumniOf" itemtype="https://schema.org/CollegeOrUniversity">
-        <h3 class="resume-item-title" itemprop="name">{{ education.uni }}</h3>
-        <h4 class="resume-item-details group" itemprop="description">{{ education.degree }} &bull; {{ education.year }}
-        </h4>
-        {% if education.award %}
-        <h5 class="resume-item-details award-title" itemprop="description">{{ education.award }}</h5>
+        {% if site.resume_section_education %}
+        <button type="button" class="tab-button" role="tab" id="tab-education" aria-selected="false" aria-controls="panel-education" data-tab="education">Education</button>
         {% endif %}
-        {% if education.awards %}
-        <ul class="resume-item-list">
-          {% for award in education.awards %}
-          <li>{{ award.award }}</li>
-          {% endfor %}
-        </ul>
+        {% if site.resume_section_projects %}
+        <button type="button" class="tab-button" role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" data-tab="projects">Projects</button>
         {% endif %}
-        {% if education.summary %}
-        <p class="resume-item-copy">{{ education.summary }}</p>
+        {% if site.resume_section_skills %}
+        <button type="button" class="tab-button" role="tab" id="tab-skills" aria-selected="false" aria-controls="panel-skills" data-tab="skills">Skills</button>
+        {% endif %}
+        {% if site.resume_section_patents %}
+        <button type="button" class="tab-button" role="tab" id="tab-patents" aria-selected="false" aria-controls="panel-patents" data-tab="patents">Patents</button>
+        {% endif %}
+        {% if site.resume_section_pubs %}
+        <button type="button" class="tab-button" role="tab" id="tab-publications" aria-selected="false" aria-controls="panel-publications" data-tab="publications">Publications</button>
+        {% endif %}
+        {% if site.resume_section_associations %}
+        <button type="button" class="tab-button" role="tab" id="tab-associations" aria-selected="false" aria-controls="panel-associations" data-tab="associations">Associations</button>
+        {% endif %}
+        {% if site.resume_section_interests %}
+        <button type="button" class="tab-button" role="tab" id="tab-interests" aria-selected="false" aria-controls="panel-interests" data-tab="interests">Outside Interests</button>
+        {% endif %}
+        {% if site.resume_section_links %}
+        <button type="button" class="tab-button" role="tab" id="tab-highlights" aria-selected="false" aria-controls="panel-highlights" data-tab="highlights">Projects &amp; Highlights</button>
         {% endif %}
       </div>
-      {% endfor %}
-    </section>
-    <!-- end Education -->
-    {% endif %}
+    </nav>
+
+    <main class="tab-panels">
+
+      {% if site.resume_section_experience %}
+      <!-- begin Experience -->
+      <section class="content-section tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+
+        <header class="section-header print-section-header">
+          <h2>Experience</h2>
+        </header>
+
+        {% for job in site.data.experience %}
+        <div class="resume-item" itemscope itemprop="worksFor" itemtype="https://schema.org/Organization">
+          <h3 class="resume-item-title" itemprop="name">{{ job.company }}</h3>
+          <h4 class="resume-item-details" itemprop="description">{{ job.position }} &bull; {{ job.duration }}</h4>
+          {% if job.summary %}
+          <div class="resume-item-copy">{{ job.summary }}</div>
+          {% endif %}
+        </div><!-- end of resume-item -->
+        {% endfor %}
+
+      </section>
+      <!-- end Experience -->
+      {% endif %}
 
 
-    {% if site.resume_section_projects %}
-    <!-- begin Projects -->
-    <section class="content-section">
-      <header class="section-header">
-        <h2>Projects</h2>
-      </header>
+      {% if site.resume_section_education %}
+      <!-- begin Education -->
+      <section class="content-section tab-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" hidden>
+        <header class="section-header print-section-header">
+          <h2>Education</h2>
+        </header>
 
-      {% for project in site.data.projects %}
-      <div class="resume-item" itemscope itemtype="https://schema.org/CreativeWork">
-        <meta itemprop="creator" content="{{ site.resume_name }}" itemtype="https://schema.org/Person" />
-        <h3 class="resume-item-title" itemprop="name">{% if project.url %}<a href="{{ project.url }}"
-            itemprop="url">{{ project.project }}</a>{% else %}{{ project.project }}{% endif %}</h3>
-        <h4 class="resume-item-details" itemprop="description">{{ project.role }} &bull; {{ project.duration }}</h4>
-        <p class="resume-item-copy">{{ project.description }}</p>
-      </div>
-      {% endfor %}
-
-    </section>
-    <!-- end Projects -->
-    {% endif %}
-
-    {% if site.resume_section_skills %}
-    <!-- begin Skills -->
-    <section class="content-section">
-
-      <header class="section-header">
-        <h2>Skills</h2>
-      </header>
-      {% for skill in site.data.skills %}
-      <div class="resume-item">
-        <h4 class="resume-item-details">{{ skill.skill }}</h4>
-        <p class="resume-item-copy">{{ skill.description }}</p>
-      </div>
-      {% endfor %}
-
-    </section>
-    <!-- end Skills -->
-    {% endif %}
-
-    {% if site.resume_section_patents %}
-    <!-- begin Patents -->
-    <section class="content-section">
-
-      <header class="section-header">
-        <h2>Patents</h2>
-      </header>
-
-      {% for patent in site.data.patents %}
-      <div class="resume-item">
-        <h4 class="resume-item-details">{{ patent.title }}</h4>
-        <p class="resume-item-details">{{ patent.inventors }}</p>
-        <p class="resume-item-details">{{ patent.number }}</p>
-      </div>
-      {% endfor %}
-
-    </section>
-    <!-- end Patents -->
-    {% endif %}
-
-    {% if site.resume_section_pubs %}
-    <!-- begin Publications -->
-    <section class="content-section">
-
-      <header class="section-header">
-        <h2>Publications</h2>
-      </header>
-
-      {% for pub in site.data.publications %}
-      <div class="resume-item">
-        <h4 class="resume-item-details">{{ pub.title }}</h4>
-        <p class="resume-item-details">{{ pub.conf }} &bull; {{ pub.year }}</p>
-      </div>
-      {% endfor %}
-
-    </section>
-    <!-- end Publications -->
-    {% endif %}
+        {% for education in site.data.education %}
+        <div class="resume-item" itemscope itemprop="alumniOf" itemtype="https://schema.org/CollegeOrUniversity">
+          <h3 class="resume-item-title" itemprop="name">{{ education.uni }}</h3>
+          <h4 class="resume-item-details group" itemprop="description">{{ education.degree }} &bull; {{ education.year }}</h4>
+          {% if education.award %}
+          <h5 class="resume-item-details award-title" itemprop="description">{{ education.award }}</h5>
+          {% endif %}
+          {% if education.awards %}
+          <ul class="resume-item-list">
+            {% for award in education.awards %}
+            <li>{{ award.award }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if education.summary %}
+          <p class="resume-item-copy">{{ education.summary }}</p>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </section>
+      <!-- end Education -->
+      {% endif %}
 
 
-    {% if site.resume_section_associations %}
-    <!-- begin Associations -->
-    <section class="content-section">
+      {% if site.resume_section_projects %}
+      <!-- begin Projects -->
+      <section class="content-section tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+        <header class="section-header print-section-header">
+          <h2>Projects</h2>
+        </header>
 
-      <header class="section-header">
-        <h2>Associations</h2>
-      </header>
+        {% for project in site.data.projects %}
+        <div class="resume-item" itemscope itemtype="https://schema.org/CreativeWork">
+          <meta itemprop="creator" content="{{ site.resume_name }}" itemtype="https://schema.org/Person" />
+          <h3 class="resume-item-title" itemprop="name">{% if project.url %}<a href="{{ project.url }}" itemprop="url" target="_blank" rel="noopener noreferrer">{{ project.project }}</a>{% else %}{{ project.project }}{% endif %}</h3>
+          <h4 class="resume-item-details" itemprop="description">{{ project.role }} &bull; {{ project.duration }}</h4>
+          <p class="resume-item-copy">{{ project.description }}</p>
+        </div>
+        {% endfor %}
 
-      {% for association in site.data.associations %}
-      <div class="resume-item" itemscope itemprop="memberOf" itemtype="https://schema.org/Organization">
-        <h3 class="resume-item-title" itemprop="name">{% if association.url %}<a
-            href="{{ association.url }}">{{ association.organization }}</a>{% else %}{{ association.organization }}{% endif %}
-        </h3>
-        <h4 class="resume-item-details" itemprop="description">{{ association.role }} &bull; {{ association.year }}</h4>
-        <p class="resume-item-copy">{{ association.summary }}</p>
-      </div>
-      {% endfor %}
+      </section>
+      <!-- end Projects -->
+      {% endif %}
 
-    </section>
-    <!-- end Associations -->
-    {% endif %}
+      {% if site.resume_section_skills %}
+      <!-- begin Skills -->
+      <section class="content-section tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
 
-    {% if site.resume_section_interests %}
-    <!-- begin Interests -->
-    <section class="content-section">
+        <header class="section-header print-section-header">
+          <h2>Skills</h2>
+        </header>
+        {% for skill in site.data.skills %}
+        <div class="resume-item">
+          <h4 class="resume-item-details">{{ skill.skill }}</h4>
+          <p class="resume-item-copy">{{ skill.description }}</p>
+        </div>
+        {% endfor %}
 
-      <header class="section-header">
-        <h2>Outside Interests</h2>
-      </header>
+      </section>
+      <!-- end Skills -->
+      {% endif %}
 
-      <div class="resume-item">
-        <ul class="resume-item-list">
-          {% for interest in site.data.interests %}
-          <li>{{ interest.description }}</li>
-          {% endfor %}
-        </ul>
-      </div>
+      {% if site.resume_section_patents %}
+      <!-- begin Patents -->
+      <section class="content-section tab-panel" id="panel-patents" role="tabpanel" aria-labelledby="tab-patents" hidden>
 
-    </section>
-    <!-- end Interests -->
-    {% endif %}
+        <header class="section-header print-section-header">
+          <h2>Patents</h2>
+        </header>
 
-    {% if site.resume_section_links %}
-    <!-- begin Links -->
-    <section class="content-section">
+        {% for patent in site.data.patents %}
+        <div class="resume-item">
+          <h4 class="resume-item-details">{{ patent.title }}</h4>
+          <p class="resume-item-meta">{{ patent.inventors }}</p>
+          <p class="resume-item-meta">{{ patent.number }}</p>
+        </div>
+        {% endfor %}
 
-      <header class="section-header">
-        <h2>Additional Links</h2>
-      </header>
+      </section>
+      <!-- end Patents -->
+      {% endif %}
 
-      <div class="resume-item">
-        <ul class="resume-item-list">
-          {% for link in site.data.links %}
-          <li><a href="{{ link.url }}" itemprop="url">{{ link.description }}</a></li>
-          {% endfor %}
-        </ul>
-      </div>
+      {% if site.resume_section_pubs %}
+      <!-- begin Publications -->
+      <section class="content-section tab-panel" id="panel-publications" role="tabpanel" aria-labelledby="tab-publications" hidden>
 
-    </section>
-    <!-- end Links -->
-    {% endif %}
+        <header class="section-header print-section-header">
+          <h2>Publications</h2>
+        </header>
+
+        {% for pub in site.data.publications %}
+        <div class="resume-item">
+          <h4 class="resume-item-details">{{ pub.title }}</h4>
+          <p class="resume-item-meta">{{ pub.conf }} &bull; {{ pub.year }}</p>
+        </div>
+        {% endfor %}
+
+      </section>
+      <!-- end Publications -->
+      {% endif %}
+
+
+      {% if site.resume_section_associations %}
+      <!-- begin Associations -->
+      <section class="content-section tab-panel" id="panel-associations" role="tabpanel" aria-labelledby="tab-associations" hidden>
+
+        <header class="section-header print-section-header">
+          <h2>Associations</h2>
+        </header>
+
+        {% for association in site.data.associations %}
+        <div class="resume-item" itemscope itemprop="memberOf" itemtype="https://schema.org/Organization">
+          <h3 class="resume-item-title" itemprop="name">{% if association.url %}<a href="{{ association.url }}" target="_blank" rel="noopener noreferrer">{{ association.organization }}</a>{% else %}{{ association.organization }}{% endif %}</h3>
+          <h4 class="resume-item-details" itemprop="description">{{ association.role }} &bull; {{ association.year }}</h4>
+          <p class="resume-item-copy">{{ association.summary }}</p>
+        </div>
+        {% endfor %}
+
+      </section>
+      <!-- end Associations -->
+      {% endif %}
+
+      {% if site.resume_section_interests %}
+      <!-- begin Interests -->
+      <section class="content-section tab-panel" id="panel-interests" role="tabpanel" aria-labelledby="tab-interests" hidden>
+
+        <header class="section-header print-section-header">
+          <h2>Outside Interests</h2>
+        </header>
+
+        <div class="resume-item">
+          <ul class="resume-item-list">
+            {% for interest in site.data.interests %}
+            <li>{{ interest.description }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+      </section>
+      <!-- end Interests -->
+      {% endif %}
+
+      {% if site.resume_section_links %}
+      <!-- begin Projects & Highlights -->
+      <section class="content-section tab-panel" id="panel-highlights" role="tabpanel" aria-labelledby="tab-highlights" hidden>
+
+        <header class="section-header print-section-header">
+          <h2>Projects &amp; Highlights</h2>
+        </header>
+
+        <div class="resume-item">
+          <ul class="resume-item-list">
+            {% for link in site.data.links %}
+            <li><a href="{{ link.url }}" itemprop="url" target="_blank" rel="noopener noreferrer">{{ link.description }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+      </section>
+      <!-- end Projects & Highlights -->
+      {% endif %}
+
+    </main>
 
     {% if site.resume_print_social_links %}
     <!-- begin Print Social Links -->
@@ -265,7 +297,7 @@
     {% endif %}
 
     <footer class="page-footer">
-      <p class="footer-line">Made by <a href="https://twitter.com/iyergkris">@iyergkris</a></p>
+      <p class="footer-line">Made by <a href="https://twitter.com/iyergkris" target="_blank" rel="noopener noreferrer">@iyergkris</a></p>
     </footer>
 
   </div>

@@ -15,6 +15,7 @@ Personal website for Gopal Iyer, hosted via GitHub Pages at [https://iyergkris.g
 - `_layouts/`: Page layout (`resume.html`).
 - `_includes/`: Reusable HTML partials (`head.html`, `icon-links.html`, `print-social-links.html`, SVG icons).
 - `_sass/` & `css/`: Stylesheets.
+- `js/`: Progressive enhancement for collapsible section tabs (`tabs.js`).
 - `images/`: Profile photo.
 - `index.html`: Entry point using the `resume` layout.
 
