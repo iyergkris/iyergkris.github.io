@@ -1,6 +1,8 @@
 # Site settings
 title: "Gopal Iyer"
 description: "Gopal Iyer's Personal Website"
+url: "https://iyergkris.github.io"
+baseurl: ""
 
 # Build settings
 markdown: kramdown
@@ -15,9 +17,6 @@ resume_title: "Product Security Leader"
 
 # used for the contact button in _layouts/resume.html
 resume_contact_email: "iyergkris [at] gmail [dot] com"
-
-# the next two items are used for schema itemprops in _layouts/resume.html
-resume_contact_telephone: "-"
 
 resume_header_contact_info: "San Francisco Bay Area"
 display_header_contact_info: "true"
@@ -41,7 +40,7 @@ resume_section_links: true
 # uncomment the options you wish to display, and add your own URL
 resume_social_links:
   resume_github_url: "https://github.com/iyergkris"
-  resume_twitter_url: "http://twitter.com/iyergkris"
+  resume_twitter_url: "https://twitter.com/iyergkris"
   resume_linkedin_url: "https://www.linkedin.com/in/iyer-gopal"
   resume_instagram_url: "https://www.instagram.com/iyergkris/"
 resume_print_social_links: true

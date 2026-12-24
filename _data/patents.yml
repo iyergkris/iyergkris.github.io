@@ -1,4 +1,4 @@
-# Patents (9 Granted)
+# Patents (8 Granted)
 - title: Apparatus and method of control flow integrity enforcement utilizing boundary checking
   inventors: A. Kashani, G. Iyer
   number: US Patent 11,163,645 (Granted Nov 2021)
@@ -23,12 +23,8 @@
   inventors: G. Iyer, A. Kashani
   number: US Patent 10,545,850 (Granted Jan 2020)
 
-- title: Systems and Methods for identifying source code from binaries using machine learning
-  inventors: G. Iyer, A. Kashani
-  number: US Patent 10,761,841 (Granted Apr 2020)
-
 - title: Systems and Methods for Selectively Instrumenting a Program According to Performance Characteristics
-  inventors: A. Kashani, G.Iyer
+  inventors: A. Kashani, G. Iyer
   number: US Patent 10,768,915 (Granted Sep 2020)
 
 - title: Systems and Methods for Optimizing Control Flow Graphs for Functional Safety using Fault Tree Analysis

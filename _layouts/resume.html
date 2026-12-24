@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 {% include head.html %}
 
 <body class="theme-{% if site.resume_theme %}{{ site.resume_theme }}{% endif %}">
 
-  <div class="wrapper" itemscope itemtype="http://schema.org/Person">
+  <div class="wrapper" itemscope itemtype="https://schema.org/Person">
+    {% if site.resume_contact_telephone %}
     <meta itemprop="telephone" content="{{ site.resume_contact_telephone }}" />
+    {% endif %}
+    {% if site.resume_contact_address %}
     <meta itemprop="address" content="{{ site.resume_contact_address }}" />
+    {% endif %}
 
     <header class="page-header">
 
       <!-- You can turn off the avatar in _config.yml by setting to false -->
       {% if site.resume_avatar == 'true' %}
-      <img src="images/giyer_profile.jpg" alt="my photo" class="avatar no-print" itemprop="image">
+      <img src="images/giyer_profile.jpg" alt="{{ site.resume_name }}" class="avatar no-print" itemprop="image">
       {% endif %}
 
       <!-- Your name is defined in the _config.yml file -->
@@ -57,7 +61,7 @@
       </header>
 
       {% for job in site.data.experience %}
-      <div class="resume-item" itemscope itemprop="worksFor" itemtype="http://schema.org/Organization">
+      <div class="resume-item" itemscope itemprop="worksFor" itemtype="https://schema.org/Organization">
         <h3 class="resume-item-title" itemprop="name">{{ job.company }}</h3>
         <h4 class="resume-item-details" itemprop="description">{{ job.position }} &bull; {{ job.duration }}</h4>
         {% if job.summary %}
@@ -79,7 +83,7 @@
       </header>
 
       {% for education in site.data.education %}
-      <div class="resume-item" itemscope itemprop="alumniOf" itemtype="http://schema.org/CollegeOrUniversity">
+      <div class="resume-item" itemscope itemprop="alumniOf" itemtype="https://schema.org/CollegeOrUniversity">
         <h3 class="resume-item-title" itemprop="name">{{ education.uni }}</h3>
         <h4 class="resume-item-details group" itemprop="description">{{ education.degree }} &bull; {{ education.year }}
         </h4>
@@ -111,8 +115,8 @@
       </header>
 
       {% for project in site.data.projects %}
-      <div class="resume-item" itemscope itemtype="http://schema.org/CreativeWork">
-        <meta itemprop="creator" content="{{ site.resume_name }}" itemtype="http://schema.org/Person" />
+      <div class="resume-item" itemscope itemtype="https://schema.org/CreativeWork">
+        <meta itemprop="creator" content="{{ site.resume_name }}" itemtype="https://schema.org/Person" />
         <h3 class="resume-item-title" itemprop="name">{% if project.url %}<a href="{{ project.url }}"
             itemprop="url">{{ project.project }}</a>{% else %}{{ project.project }}{% endif %}</h3>
         <h4 class="resume-item-details" itemprop="description">{{ project.role }} &bull; {{ project.duration }}</h4>
@@ -191,7 +195,7 @@
       </header>
 
       {% for association in site.data.associations %}
-      <div class="resume-item" itemscope itemprop="memberOf" itemtype="http://schema.org/Organization">
+      <div class="resume-item" itemscope itemprop="memberOf" itemtype="https://schema.org/Organization">
         <h3 class="resume-item-title" itemprop="name">{% if association.url %}<a
             href="{{ association.url }}">{{ association.organization }}</a>{% else %}{{ association.organization }}{% endif %}
         </h3>
@@ -261,7 +265,7 @@
     {% endif %}
 
     <footer class="page-footer">
-      <p class="footer-line">Made by <a href="http://twitter.com/iyergkris">@iyergkris</a></p>
+      <p class="footer-line">Made by <a href="https://twitter.com/iyergkris">@iyergkris</a></p>
     </footer>
 
   </div>
