@@ -52,6 +52,26 @@
 
     </header>
 
+    {% if site.resume_section_links %}
+    <!-- begin Projects & Highlights -->
+    <section class="content-section highlights-section" id="highlights">
+
+      <header class="highlights-header">
+        <h2>Projects &amp; Highlights</h2>
+      </header>
+
+      <div class="resume-item">
+        <ul class="resume-item-list">
+          {% for link in site.data.links %}
+          <li><a href="{{ link.url }}" itemprop="url" target="_blank" rel="noopener noreferrer">{{ link.description }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+    </section>
+    <!-- end Projects & Highlights -->
+    {% endif %}
+
     <nav class="section-tabs no-print" aria-label="Profile sections">
       <div class="tab-list" role="tablist">
         {% if site.resume_section_experience %}
@@ -77,9 +97,6 @@
         {% endif %}
         {% if site.resume_section_interests %}
         <button type="button" class="tab-button" role="tab" id="tab-interests" aria-selected="false" aria-controls="panel-interests" data-tab="interests">Outside Interests</button>
-        {% endif %}
-        {% if site.resume_section_links %}
-        <button type="button" class="tab-button" role="tab" id="tab-highlights" aria-selected="false" aria-controls="panel-highlights" data-tab="highlights">Projects &amp; Highlights</button>
         {% endif %}
       </div>
     </nav>
@@ -256,26 +273,6 @@
 
       </section>
       <!-- end Interests -->
-      {% endif %}
-
-      {% if site.resume_section_links %}
-      <!-- begin Projects & Highlights -->
-      <section class="content-section tab-panel" id="panel-highlights" role="tabpanel" aria-labelledby="tab-highlights" hidden>
-
-        <header class="section-header print-section-header">
-          <h2>Projects &amp; Highlights</h2>
-        </header>
-
-        <div class="resume-item">
-          <ul class="resume-item-list">
-            {% for link in site.data.links %}
-            <li><a href="{{ link.url }}" itemprop="url" target="_blank" rel="noopener noreferrer">{{ link.description }}</a></li>
-            {% endfor %}
-          </ul>
-        </div>
-
-      </section>
-      <!-- end Projects & Highlights -->
       {% endif %}
 
     </main>
